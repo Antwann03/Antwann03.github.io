@@ -1,602 +1,506 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta charset="UTF-8">
-<title>Antonio Anzora Jr | Portfolio</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Antonio Anzora Jr | Hardware Engineer</title>
+<meta name="description" content="Antonio Anzora Jr, M.S. Computer Engineering student at CSUN. FPGA, RF/SDR, PCB and analog IC design.">
 
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 
 <style>
-html { scroll-behavior: smooth; }
+:root {
+  --paper: #FBFCFE;
+  --white: #FFFFFF;
+  --ink: #0E1B3D;
+  --muted: #5A6785;
+  --signal: #1F5EFF;
+  --signal-dark: #1446C7;
+  --grid: #E3EAF8;
+  --line: #D3DDF2;
+  --wash: #EEF3FF;
+  --display: 'IBM Plex Sans Condensed', 'Arial Narrow', sans-serif;
+  --body: 'IBM Plex Sans', 'Segoe UI', Arial, sans-serif;
+  --max: 1080px;
+}
 
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
 body {
   margin: 0;
-  font-family: 'Segoe UI', Arial, sans-serif;
-  background: radial-gradient(circle at top, #0a0f1f, #02030a);
-  color: #e6f1ff;
-  padding-top: 80px; /* prevents navbar overlap */
-
-}
-
-/* NAVIGATION BAR */
-.navbar {
-  position: fixed;
-  top: 0;
-  width: 100%;
-  height: 70px;
-  box-sizing: border-box; /* prevents clipping */
-  background: rgba(5, 10, 25, 0.9);
-  backdrop-filter: blur(8px);
-  border-bottom: 1px solid #00f7ff33;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 0 40px;
-  z-index: 1000;
-}
-.navbar h1 {
-  font-size: 22px;
-  margin: 0;
-  line-height: 1;
-}
-.navbar a {
-  color: #c9d6ff;
-  text-decoration: none;
-  margin-left: 20px;
-  font-weight: bold;
-}
-.navbar a:hover {
-  color: #00f7ff;
-  text-shadow: 0 0 8px #00f7ff;
-}
-/* SECTIONS */
-section {
-  scroll-margin-top: 110px;
-}
-.section-box {
-  background: rgba(10, 15, 35, 0.9);
-  border-radius: 12px;
-  border: 1px solid #00f7ff22;
-  box-shadow: 0 0 25px #00f7ff11;
-  padding: 25px;
-  margin: 30px auto;
-  max-width: 900px;
-  width: 95%;
-}
-.section-box h2 {
-  margin-top: 0;
-  color: #00f7ff;
-}
-.grid {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 15px;
-  margin-top: 15px;
-}
-.card {
-  background: linear-gradient(145deg, #0a1a33, #050b1f);
-  color: #e6f1ff;
-  padding: 15px;
-  border-radius: 10px;
-  border: 1px solid #00f7ff22;
-  width: 120px; /* forces consistent size */
-  height: 120px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
-  text-align: center;
-}
-.card img,
-.card i {
-  max-width: 40px;
-  margin-bottom: 8px;
-}
-.card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 0 20px #00f7ff55;
-}
-/* ===== PROJECT SECTIONNN ===== */
-.project-card {
-  background: rgba(10, 15, 35, 0.9);
-  border-radius: 12px;
-  border: 1px solid #00f7ff22;
-  padding: 25px;
-  margin: 30px auto;
-  max-width: 900px;
-  width: 95%;
-}
-
-.project-card h2 {
-  color: #00f7ff;
-}
-.project-card img.project-image {
-  width: 100%;          /* fit container width */
-  max-width: 600px;     /* optional: cap max size */
-  height: auto;         /* maintain aspect ratio */
-  border-radius: 8px;
-  margin: 15px 0;
-  display: block;
-  object-fit: contain;  /* keeps image from stretching weirdly */
-}
-.project-card ul {
-  margin: 10px 0 15px 20px;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--body);
+  font-size: 17px;
   line-height: 1.6;
 }
-.project-card img.project-image {
-  max-width: 100%;
-  height: auto;
-  border-radius: 8px;
-  margin: 15px auto;   /* centers horizontally */
-  display: block;      /*  centering */
-  max-width: 500px;
-}
-.project-links a {
-  text-decoration: none;
-  color: #00f7ff;
-  font-weight: bold;
-  margin-right: 15px;
-}
-.project-links a {
-  display: inline-block;         
-  margin: 10px;                  
-  padding: 8px 16px;             
-  background: #00f7ff;           
-  color: black;                   
-  font-weight: bold;
-  border-radius: 6px;
-  text-decoration: none;
-  transition: 0.2s ease;
-}
-.project-links a:hover {
-  box-shadow: 0 0 10px #00f7ff;  /* subtle glowing hover effect */
-  transform: translateY(-2px);
+img { max-width: 100%; display: block; }
+a { color: var(--signal); }
+a:focus-visible, button:focus-visible, summary:focus-visible {
+  outline: 3px solid var(--signal);
+  outline-offset: 3px;
+  border-radius: 2px;
 }
 
-.floating-icon {
-  position: fixed;
-  right: 30px;
-  bottom: 40px;
-  font-size: 40px;
-  color: #00f7ff;
-  opacity: 0.3;
-  animation: float 4s ease-in-out infinite;
+.wrap { max-width: var(--max); margin: 0 auto; padding: 0 28px; }
+
+/* NAV */
+.nav {
+  position: sticky; top: 0; z-index: 10;
+  background: rgba(251, 252, 254, 0.92);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line);
+}
+.nav .wrap {
+  display: flex; justify-content: space-between; align-items: center;
+  height: 64px;
+}
+.nav .brand {
+  font-family: var(--display); font-weight: 700; font-size: 20px;
+  color: var(--ink); text-decoration: none; letter-spacing: 0.01em;
+}
+.nav ul { list-style: none; display: flex; gap: 26px; margin: 0; padding: 0; }
+.nav ul a { color: var(--muted); text-decoration: none; font-weight: 500; font-size: 15px; }
+.nav ul a:hover { color: var(--signal); }
+
+/* HERO */
+.hero {
+  position: relative;
+  padding: 96px 0 88px;
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 32px 32px;
+  background-position: -1px -1px;
+  border-bottom: 1px solid var(--line);
+}
+.hero::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(251,252,254,0) 55%, var(--paper) 100%);
   pointer-events: none;
 }
+.hero .wrap { position: relative; z-index: 1; }
+.hero h1 {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: clamp(52px, 9vw, 112px);
+  line-height: 0.92;
+  letter-spacing: -0.02em;
+  margin: 0 0 22px;
+  color: var(--ink);
+}
+.hero .title {
+  font-family: var(--display);
+  font-weight: 500;
+  font-size: clamp(20px, 2.6vw, 28px);
+  color: var(--signal);
+  margin: 0 0 16px;
+}
+.hero .lede { max-width: 60ch; color: var(--muted); margin: 0 0 30px; }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.btn {
+  display: inline-block; padding: 12px 22px;
+  font-weight: 600; font-size: 15px; text-decoration: none;
+  border-radius: 4px; border: 2px solid var(--signal);
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.btn.primary { background: var(--signal); color: var(--white); }
+.btn.primary:hover { background: var(--signal-dark); border-color: var(--signal-dark); }
+.btn.ghost { background: var(--white); color: var(--signal); }
+.btn.ghost:hover { background: var(--wash); }
 
-@keyframes float {
-  0% { transform: translateY(0); }
-  50% { transform: translateY(-15px); }
-  100% { transform: translateY(0); }
+.trace { margin-top: 56px; width: 100%; height: auto; overflow: visible; }
+.trace path {
+  fill: none; stroke: var(--signal); stroke-width: 3;
+  stroke-linejoin: round; stroke-linecap: round;
+  stroke-dasharray: 3200; stroke-dashoffset: 3200;
+  animation: draw 2.6s ease-out 0.3s forwards;
+}
+.trace .ref { stroke: var(--line); stroke-width: 1.5; stroke-dasharray: 6 6; animation: none; }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+
+/* SECTIONS */
+section.block { padding: 80px 0; }
+section.block + section.block { border-top: 1px solid var(--line); }
+h2 {
+  font-family: var(--display); font-weight: 700;
+  font-size: clamp(32px, 4.4vw, 48px);
+  line-height: 1.05; letter-spacing: -0.01em;
+  margin: 0 0 12px;
+}
+.section-intro { color: var(--muted); max-width: 60ch; margin: 0 0 44px; }
+h3 {
+  font-family: var(--display); font-weight: 600;
+  font-size: 26px; line-height: 1.15; margin: 0 0 8px;
 }
 
-footer {
-  text-align: center;
-  margin: 40px 0;
-  color: #777;
+/* FOCUS AREAS */
+.focus {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  border-top: 2px solid var(--ink);
 }
-.iso-project {
-  max-width: 100%;
-  height: auto;
-  border-radius: 8px;
-  margin-bottom: 15px;
+.focus div { padding: 22px 20px 0 0; }
+.focus div + div { padding-left: 20px; border-left: 1px solid var(--line); }
+.focus h3 { font-size: 22px; }
+.focus p { color: var(--muted); font-size: 15px; margin: 0; }
+
+h2 + .skills, h2 + .timeline, h2 + .featured { margin-top: 36px; }
+
+.feature.wide { grid-template-columns: 1fr; gap: 28px; }
+.diagram { margin: 0; background: var(--white); border: 1px solid var(--line); border-radius: 6px; padding: 16px; }
+.diagram img { width: 100%; height: auto; }
+.diagram figcaption { color: var(--muted); font-size: 13px; margin-top: 8px; }
+.wide-text { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; }
+ul.plain { margin: 0; padding-left: 20px; }
+ul.plain li { margin-bottom: 8px; }
+@media (max-width: 860px) { .wide-text { grid-template-columns: 1fr; gap: 10px; } }
+
+/* RIGHT NOW */
+.updated { color: var(--muted); font-size: 14px; margin: 0 0 28px; }
+.now {
+  display: grid; grid-template-columns: 140px 1fr; gap: 14px 28px;
+  margin: 0; max-width: 760px;
 }
-
-#contact a {
-  color: #ffffff;       /* white text */
-  text-decoration: none; /* removes underline */
-  font-weight: bold;
+.now dt { font-family: var(--display); font-weight: 600; font-size: 20px; color: var(--signal); }
+.now dd { margin: 0; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+.note {
+  border-left: 3px solid var(--signal);
+  padding: 2px 0 2px 14px;
+  color: var(--ink) !important;
+  font-style: italic;
 }
-
-#contact a:hover {
-  color: #00f7ff;       /* glow color on hover */
-  text-shadow: 0 0 6px #00f7ff;
-}
-#resume a {
-  color: #ffffff;
-  text-decoration: none;
-  font-weight: bold;
-}
-
-#resume a:hover {
-  color: #00f7ff;
-  text-shadow: 0 0 6px #00f7ff;
-}
-/* ===== MOBILE FIX ===== */
-@media (max-width: 768px) {
-
-  body {
-    padding-top: 120px;
-  }
-
-  .navbar {
-    flex-direction: column;
-    height: auto;
-    padding: 10px;
-    text-align: center;
-  }
-
-  .navbar h1 {
-    font-size: 16px;
-    margin-bottom: 6px;
-  }
-
-  .navbar div {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 8px;
-  }
-
-  .navbar a {
-    margin: 0;
-    font-size: 14px;
-  }
-
-  .section-box,
-  .project-card {
-    margin: 15px;
-    padding: 15px;
-  }
-
-  .card {
-    width: 90px;
-    height: 90px;
-    font-size: 12px;
-  }
-
-  .card img,
-  .card i {
-    max-width: 28px;
-  }
-
-  h2 {
-    font-size: 18px;
-  }
-
-  p, li {
-    font-size: 14px;
-    line-height: 1.5;
-  }
-
+.built { font-size: 15px; }
+@media (max-width: 560px) {
+  .now { grid-template-columns: 1fr; gap: 4px; }
+  .now dd { margin-bottom: 14px; }
 }
 
+/* EXPERIENCE TIMELINE */
+.timeline { list-style: none; margin: 0; padding: 0; position: relative; }
+.timeline::before {
+  content: ""; position: absolute; left: 7px; top: 8px; bottom: 8px;
+  width: 2px; background: var(--line);
+}
+.timeline li { position: relative; padding-left: 44px; }
+.timeline li + li { margin-top: 48px; }
+.timeline li::before {
+  content: ""; position: absolute; left: 0; top: 8px;
+  width: 16px; height: 16px; border-radius: 50%;
+  background: var(--white); border: 3px solid var(--signal);
+}
+.when { color: var(--signal); font-weight: 600; font-size: 15px; margin: 0 0 4px; }
+.where { color: var(--muted); margin: 0 0 12px; }
+.timeline ul { margin: 0; padding-left: 20px; max-width: 70ch; }
+.timeline ul li { padding: 0; margin: 4px 0 0; }
+.timeline ul li::before { display: none; }
 
+/* PROJECTS */
+.featured { display: grid; gap: 28px; }
+.feature {
+  display: grid; grid-template-columns: 1.1fr 1fr; gap: 36px; align-items: center;
+  background: var(--white); border: 1px solid var(--line); border-radius: 10px;
+  padding: 32px;
+}
+.feature.flip .media { order: 2; }
+.media {
+  background: var(--wash); border-radius: 6px;
+  display: flex; align-items: center; justify-content: center;
+  min-height: 260px; overflow: hidden;
+}
+.media img { width: 100%; height: 100%; object-fit: contain; }
+.feature p { color: var(--muted); margin: 0 0 14px; }
+
+.tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 0; padding: 0; list-style: none; }
+.tags li {
+  font-size: 13px; font-weight: 500; color: var(--signal-dark);
+  background: var(--wash); padding: 4px 10px; border-radius: 999px;
+}
+
+details { margin-top: 14px; }
+summary {
+  cursor: pointer; font-weight: 600; color: var(--signal);
+  list-style: none; display: inline-block;
+}
+summary::-webkit-details-marker { display: none; }
+summary::before { content: "+ "; }
+details[open] summary::before { content: "− "; }
+details ul { margin: 10px 0 0; padding-left: 20px; color: var(--ink); }
+
+.links { margin-top: 18px; display: flex; gap: 18px; flex-wrap: wrap; }
+.links a { font-weight: 600; text-decoration: none; border-bottom: 2px solid var(--line); }
+.links a:hover { border-color: var(--signal); }
+
+.more { margin-top: 56px; }
+.more h3 { font-size: 22px; margin-bottom: 18px; }
+.more-list {
+  display: grid; grid-template-columns: repeat(2, 1fr);
+  border-top: 2px solid var(--ink);
+}
+.more-list article { padding: 22px 24px 24px 0; border-bottom: 1px solid var(--line); }
+.more-list article:nth-child(even) { padding-left: 24px; border-left: 1px solid var(--line); }
+.more-list h4 { font-family: var(--display); font-weight: 600; font-size: 20px; margin: 0 0 6px; }
+.more-list p { margin: 0; color: var(--muted); font-size: 15px; }
+
+/* SKILLS */
+.skills { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; }
+.skills h3 { font-size: 20px; padding-bottom: 8px; border-bottom: 2px solid var(--signal); }
+.skills ul { list-style: none; margin: 12px 0 0; padding: 0; }
+.skills li { padding: 5px 0; border-bottom: 1px solid var(--grid); font-size: 15px; }
+
+/* CONTACT */
+.contact { background: var(--ink); color: var(--white); padding: 88px 0; }
+.contact h2 { color: var(--white); }
+.contact p { color: #B8C4E3; max-width: 55ch; }
+.contact .email {
+  display: inline-block; margin: 10px 0 28px;
+  font-family: var(--display); font-weight: 600;
+  font-size: clamp(24px, 4vw, 40px);
+  color: var(--white); text-decoration: none;
+  border-bottom: 3px solid var(--signal);
+}
+.contact .email:hover { color: #A9C1FF; }
+.contact .btn.ghost { background: transparent; color: var(--white); border-color: #3A4E86; }
+.contact .btn.ghost:hover { border-color: var(--white); background: transparent; }
+footer { background: var(--ink); color: #7F8DB3; font-size: 14px; padding: 0 0 32px; }
+
+/* RESPONSIVE */
+@media (max-width: 860px) {
+  .nav ul { gap: 16px; }
+  .focus { grid-template-columns: repeat(2, 1fr); }
+  .focus div:nth-child(3) { padding-left: 0; border-left: none; }
+  .feature { grid-template-columns: 1fr; padding: 22px; gap: 22px; }
+  .feature.flip .media { order: 0; }
+  .more-list { grid-template-columns: 1fr; }
+  .more-list article:nth-child(even) { padding-left: 0; border-left: none; }
+  .skills { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 560px) {
+  body { font-size: 16px; }
+  .nav ul { display: none; }
+  .hero { padding-top: 56px; }
+  .focus { grid-template-columns: 1fr; }
+  .focus div, .focus div + div { padding-left: 0; border-left: none; }
+  .skills { grid-template-columns: 1fr; }
+  section.block { padding: 60px 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .trace path { animation: none; stroke-dashoffset: 0; }
+}
 </style>
 </head>
 
 <body>
-<!-- MINI LOGO bottom right corner of screen on any device -->
-<i class="fas fa-robot floating-icon"></i>
 
-<!-- Navigation bar that displays About, Skills, Experience, Projects, Contact and Resume -->
-<div class="navbar">
-  <h1>Antonio Anzora Jr Portfolio</h1>
-  <div>
-    <a href="#about">About</a>
-    <a href="#skills">Skills</a>
-    <a href="#experience">Experience</a>
-    <a href="#projects">Projects</a>
-    <a href="#contact">Contact</a>
-    <a href="#resume">Resume</a>
-  </div>
-</div>
-
-<section id="about">
-  <div class="section-box">
-    <h2>About Me</h2>
-    <p>
-      I'm a Computer Engineering Graduate student focused on robotics, embedded systems,
-      and RF technologies. I enjoy building hands-on hardware/software projects
-      that bridge theory with real-world systems. My interests include SDR,
-      PCB design, microcontrollers, and rapid prototyping.
-    </p>
-  </div>
-</section>
-
-<section id = "experience">
-  <div class = "section-box">
-    <h2>Experience - SFS2 Program</h2>
-    <p>Research Assistant</p>
-  <h2>Software-Defined Radio Digital Communication System</h2>
-<div class="project-card">
-
-  <img src="Images/SDR_Pic.png" alt="SDR Project" class="project-image">
-
-  <p>
-    Built an end-to-end digital communication system using a USRP N210 Software-Defined Radio to explore real-world modulation and signal processing. The project evaluates system performance under different modulation schemes and demonstrates practical SDR pipeline design using GNU Radio.
-  </p>
-
-  <ul>
-    <li>Designed filtering, synchronization, and demodulation blocks</li>
-    <li>Analyzed signal distortion in time and frequency domains</li>
-    <li>Improved link reliability through debugging and tuning</li>
-    <li>Validated performance across multiple modulation schemes</li>
-  </ul>
-
-  <p class="tech-details">
-    The system uses GNU Radio to construct a full SDR pipeline including modulation, filtering, synchronization, and demodulation. Performance was evaluated using time-domain and spectral analysis, bridging theoretical communication concepts with practical RF experimentation.
-  </p>
-
-</div>
-<h2>Electrical Resistivity Tomography (ERT) System</h2>
-<div class="project-card">
-
-  <img src="Images/ERT_PIC.png" alt="ERT Project" class="project-image">
-
-  <p>
-    Developed and improved an Arduino-based Electrical Resistivity Tomography (ERT) system for geophysical sensing. The project automates multi-electrode measurements to eliminate manual switching and increase experimental accuracy.
-  </p>
-
-  <ul>
-    <li>Designed a custom multi-channel PCB in KiCad using 16×1 multiplexers</li>
-    <li>Automated electrode switching to enable continuous measurements</li>
-    <li>Built and tested laboratory-scale sensing hardware</li>
-    <li>Collected resistivity data under varying environmental conditions</li>
-    <li>Validated system performance and measurement repeatability</li>
-  </ul>
-
-  <p class="tech-details">
-    The system integrates Arduino-based control electronics with a custom switching board to perform automated resistivity measurements. This work combines PCB design, embedded programming, and experimental validation to create a scalable geophysical instrument platform.
-  </p>
-
-</div>
-
-  </div>
-</section>
-
-
-<section id="projects">
-  <div class="project-card">
-    <h2>L.O.G. (Lethal Offensive Gear) Project</h2>
-    
-    <!-- Image of the chassis -->
-     <img src="Images/LOG_MESH_Model.png" alt="LOG" class="project-image">
-    
-    <!-- Project Overview -->
-    <p>
-      Developed a modular robotic combat chassis inspired by battle bots. The robot is remotely controlled via a web interface hosted on an ESP32 microcontroller.
-    </p>
-    
-    <!-- Key Highlights -->
+<nav class="nav" aria-label="Main">
+  <div class="wrap">
+    <a class="brand" href="#top">Antonio Anzora Jr</a>
     <ul>
-      <li>Designed and built the modular chassis using Fusion 360 and physical prototyping.</li>
-      <li>Implemented an ESP32-based Wi-Fi web interface for real-time control.</li>
-      <li>Developed motor driver and power circuits to maintain stable performance under dynamic loads.</li>
-      <li>Integrated peripherals such as GPIO, PWM, and SPIFFS for robot control and UI hosting.</li>
-      <li>Iteratively improved drivetrain and chassis for structural stability and manufacturability.</li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#contact">Contact</a></li>
     </ul>
-    
-    <!-- Technical Details -->
-    <p class="tech-details">
-      The ESP32 runs a lightweight HTTP server, serving a custom web interface. Motors are driven through H-bridge inputs controlled via GPIO, with PWM for precise speed control. Images and UI assets are served from the SPIFFS filesystem. The system demonstrates real-time wireless control using Wi-Fi SoftAP mode, enabling operation without a router.
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <h1>Antonio<br>Anzora Jr</h1>
+    <p class="title">Computer engineering grad student at CSUN</p>
+    <p class="lede">
+      I like the part of a project where the hardware finally does what the simulation said
+      it would. Most of my work lives somewhere between FPGAs, radios and circuit boards.
+      I finish my M.S. in May 2028.
     </p>
-    
-    <!-- Link to GitHub / Paper -->
-    <div class="project-links">
-      <a href="https://github.com/Antwann03/LOG" target="_blank">GitHub Repository</a>
+    <div class="actions">
+      <a class="btn primary" href="Antonio_Anzora_Jr_Resume.pdf" target="_blank">View resume</a>
+      <a class="btn ghost" href="https://github.com/Antwann03" target="_blank">GitHub</a>
+      <a class="btn ghost" href="https://www.linkedin.com/in/antonio-anzora-jr-877380239/" target="_blank">LinkedIn</a>
     </div>
   </div>
-</section>
+</header>
 
-<div class="project-card">
+<main>
 
-   <h2>Intersatellite Optical Communication (ISOC) Project (Capstone/Team Project)</h2>
-   <img src="Images/PCB_5stack.png" alt="ECE Lab" class="project-image">
-  
-  <p>
-    <strong>Project Overview:</strong><br>
-    With the adoption of optical communications, the field of communications is rapidly evolving. Inspired by Starlink, this project designs a free-space optical communication system for Low Earth Orbit inter-satellite links. The system calculates the angle of arrival of a laser, acquires the signal by predicting the source’s position, and transmits/receives messages processed in an FPGA.
-  </p>
+  <!-- EXPERIENCE -->
+  <section class="block" id="experience">
+    <div class="wrap">
+      <h2>Experience</h2>
+      <ol class="timeline">
+        <li>
+          <p class="when">Summer 2026</p>
+          <h3>Research Intern, Chascii</h3>
+          <p class="where">Pasadena, CA. Free-space optical communications startup.</p>
+          <ul>
+            <li>Did schematic capture in Altium for a multi-channel mixed-signal ADC board interfacing to an FPGA, adapting manufacturer reference designs and defining net naming and FPGA interconnects</li>
+            <li>Developed and debugged an offline conversational AI pipeline on an embedded Linux platform with a hardware AI accelerator, combining speech-to-text, a local LLM, text-to-speech and vision</li>
+            <li>Wrote Python test scripts to validate audio input and output</li>
+          </ul>
+        </li>
+        <li>
+          <p class="when">Summer 2025</p>
+          <h3>Undergraduate Research Intern, SFS2 Program</h3>
+          <p class="where">California State University, Northridge</p>
+          <ul>
+            <li>Built and tested a real-time transmit/receive link on a USRP N210 in GNU Radio, writing custom Python blocks for signal processing</li>
+            <li>Designed a multi-channel KiCad PCB for an electrical resistivity tomography system, then traced measurement errors to the electrode-switching logic and cut error from 20% to 9%</li>
+          </ul>
+        </li>
+      </ol>
+    </div>
+  </section>
 
-  <p>
-    <strong>My Role / Contributions:</strong>
-  </p>
-  <ul>
-    <li>Designed and routed portions of a 5-board modular PCB stack in KiCad around an Arduino GIGA R1 WiFi, separating sensor, intermediary, and control boards for better scalability and debugging.</li>
-    <li>Built a custom multi-channel PCB with multiplexers for automated electrode switching, eliminating manual reconfiguration.</li>
-    <li>Performed DRC checks and validated PCB manufacturability, coordinating fabrication to ensure successful production.</li>
-    <li>Built and tested sensing hardware, collecting resistivity data and correlating measurements to subsurface material properties.</li>
-  </ul>
+  <!-- PROJECTS -->
+  <section class="block" id="projects">
+    <div class="wrap">
+      <h2>Projects</h2>
 
-  <div class="project-links">
-    <a href="https://drive.google.com/drive/folders/1grvvsSQRrzy3B6DkEbAvlbi8Q4WrDwS4?usp=sharing" target="_blank">Paper</a>
-  </div>
-</div>
+      <div class="featured">
 
-<div class="project-card">
-    <h2>Assembly Language Lab Projects</h2>
-    <div class="project-card">
-      <img src="Images/ece422L_lab8_32_bit_alu.png" alt="Assembly Lab" class="project-image">
-      <p>
-        This repository provides foundational MIPS assembly labs (MAR4_5) that teach the basics of processor design.
-        It covers creating functional components such as the ALU, registers, and microprocessor structures. Later labs extend these concepts using Logisim for hands-on digital circuit simulations.”
-      </p>
-        <div class=" project-links">
-            <a href = "https://github.com/Antwann03/ECE422LabProjects" target= "_blank"> Github Repository</a>
+        <article class="feature wide">
+          <figure class="diagram">
+            <a href="Images/TeleArm-Z7 (1).png" target="_blank">
+              <img src="Images/TeleArm-Z7 (1).png" alt="TeleArm-Z7 system block diagram: leader arm potentiometers and button feed the Zynq PL through the XADC and a debouncer, Verilog PWM drives five follower servos, and the ARM PS reads values over AXI GPIO and reports them over USB-UART">
+            </a>
+            <figcaption>System block diagram. Click to enlarge.</figcaption>
+          </figure>
+          <div class="wide-text">
+            <div>
+              <p class="when">Fall 2026 to present</p>
+              <h3>TeleArm-Z7</h3>
+              <p>A 5-DOF leader/follower robotic arm on a Zybo Z7-10. Moving the leader arm by hand drives the follower arm in real time.</p>
+              <p class="note">The first plan was two 4-DOF arms and nine servos. That was too much hardware for one semester, so I cut it down to potentiometers on the leader arm and five servos on the follower, and got it working instead of half-working.</p>
+              <div class="links"><a href="https://github.com/Antwann03/TeleArm-Z7" target="_blank">View on GitHub</a></div>
+            </div>
+            <div>
+              <ul class="plain">
+                <li>Parameterized Verilog for a 5-channel servo PWM generator at 50 Hz with 1 µs resolution</li>
+                <li>4-channel XADC interface using the DRP and channel sequencer, with fixed-point averaging and button debouncing</li>
+                <li>ARM processor (C in Vitis) reads the pot and button registers over AXI GPIO and reports them over USB-UART</li>
+                <li>Wrote a testbench for the PWM design, then brought up and debugged the full system: power and grounding, ADC noise and servo control</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <article class="feature flip">
+          <div class="media">
+            <img src="Images/PCB_5stack.png" alt="Five-board modular PCB stack for the ISOC capstone">
+          </div>
+          <div>
+            <p class="when">Spring to Fall 2025</p>
+            <h3>Intersatellite optical communication</h3>
+            <p>Capstone team project: a free-space optical link for low-Earth-orbit satellites that finds a laser's angle of arrival, acquires the signal and exchanges messages processed on an FPGA.</p>
+            <p class="built">Built with KiCad and an Arduino GIGA R1 at the center of the stack.</p>
+            <details>
+              <summary>My role</summary>
+              <ul>
+                <li>Designed and routed parts of a 5-board modular PCB stack, separating sensor, intermediary and control boards for easier debugging</li>
+                <li>Ran DRC checks, verified manufacturability and coordinated fabrication</li>
+              </ul>
+            </details>
+            <div class="links"><a href="https://drive.google.com/drive/folders/1grvvsSQRrzy3B6DkEbAvlbi8Q4WrDwS4?usp=sharing" target="_blank">Read the paper</a></div>
+          </div>
+        </article>
+
+        <article class="feature">
+          <div class="media">
+            <img src="Images/SDR_Pic.png" alt="USRP N210 software-defined radio setup">
+          </div>
+          <div>
+            <p class="when">Summer 2025</p>
+            <h3>Software-defined radio link</h3>
+            <p>A real-time transmit and receive link on USRP N210 hardware, built in GNU Radio with custom Python blocks for signal processing.</p>
+            <p class="built">Built with GNU Radio on a USRP N210. This is where modulation stopped being equations for me and became something I could see on a spectrum.</p>
+            <details>
+              <summary>Details</summary>
+              <ul>
+                <li>Wrote custom Python blocks for filtering, synchronization and demodulation</li>
+                <li>Analyzed distortion in the time and frequency domains</li>
+                <li>Improved link reliability through debugging and tuning</li>
+              </ul>
+            </details>
+          </div>
+        </article>
+
+      </div>
+
+      <div class="more">
+        <h3>More projects</h3>
+        <div class="more-list">
+          <article>
+            <h4>Out-of-order RISC-V processor</h4>
+            <p>VHDL design using Tomasulo's algorithm with reservation stations, register renaming, a common data bus and a reorder buffer, verified with self-checking testbenches running RISC-V programs. Spring 2026.</p>
+          </article>
+          <article>
+            <h4>Two-stage CMOS op-amp</h4>
+            <p>Designed and simulated in Cadence Virtuoso for a graduate analog IC course.</p>
+          </article>
+          <article>
+            <h4>Resistivity tomography board</h4>
+            <p>A KiCad PCB with 16×1 multiplexers for automated electrode switching. Debugging the switching logic cut measurement error from 20% to 9%.</p>
+          </article>
+          <article>
+            <h4>L.O.G. Wi-Fi robot</h4>
+            <p>ESP32 RC robot controlled from a self-hosted web page over Wi-Fi. I wired the motor drivers and battery power system. Fall 2025. <a href="https://github.com/Antwann03/LOG" target="_blank">GitHub</a></p>
+          </article>
+          <article>
+            <h4>BEATBOX music player</h4>
+            <p>TM4C123 LaunchPad player with an LCD menu and rotary encoder control. <a href="https://github.com/Antwann03/BEATBOX-ECE-425-Final-Project/tree/main" target="_blank">GitHub</a></p>
+          </article>
+          <article>
+            <h4>Processor design labs</h4>
+            <p>Full adders up to a 32-bit ALU and a simple microprocessor. <a href="https://github.com/Antwann03/ECE422LabProjects" target="_blank">GitHub</a></p>
+          </article>
         </div>
-    </div>
-
-    <div class="project-card">
-
-     <h2>BEATBOX Project</h2>
-     <img src="Images/Screenshot 2024-12-15 154705.png" alt="BEATBOX Project" class="project-image">
-      <p>
-        Experience music at your fingertips! This project uses the TM4C123GXL LaunchPad to play 4 different songs, featuring a magnetic buzzer for sound, a 16x2 LCD 
-        for easy navigation, and a rotary encoder for intuitive control. 
-        Select, play, and enjoy with real-time visual feedback simple, smart, and interactive.
-      </p>
-      <div class="project-links">
-        <a href="https://github.com/Antwann03/BEATBOX-ECE-425-Final-Project/tree/main" target="_blank">GitHub Repository</a>
       </div>
     </div>
+  </section>
 
+  <!-- SKILLS -->
+  <section class="block" id="skills">
+    <div class="wrap">
+      <h2>Tools I use</h2>
+      <div class="skills">
+        <div>
+          <h3>Languages</h3>
+          <ul><li>Verilog</li><li>SystemVerilog</li><li>VHDL</li><li>C / C++</li><li>Python</li><li>MATLAB</li></ul>
+        </div>
+        <div>
+          <h3>Design tools</h3>
+          <ul><li>Xilinx Vivado</li><li>Vitis</li><li>Cadence Virtuoso</li><li>Altium Designer</li><li>KiCad</li><li>PSpice</li></ul>
+        </div>
+        <div>
+          <h3>RF &amp; lab</h3>
+          <ul><li>GNU Radio</li><li>USRP N210</li><li>Oscilloscope</li><li>Digital multimeter</li><li>Function generator</li></ul>
+        </div>
+        <div>
+          <h3>Platforms</h3>
+          <ul><li>Zynq-7000 (Zybo Z7)</li><li>Arduino GIGA R1</li><li>ESP32</li><li>TM4C123 (ARM)</li><li>Linux, Git</li></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <h2>Say hi</h2>
+    <p>If you're hiring for hardware, FPGA or RF work, or you just want to talk about a board that won't boot, send me an email.</p>
+    <a class="email" href="mailto:AntonioAnzoraJr@Outlook.com">AntonioAnzoraJr@Outlook.com</a>
+    <div class="actions">
+      <a class="btn primary" href="AntonioAnzoraJrResume (7).pdf" target="_blank">View resume</a>
+      <a class="btn ghost" href="https://github.com/Antwann03" target="_blank">GitHub</a>
+      <a class="btn ghost" href="https://www.linkedin.com/in/antonio-anzora-jr-877380239/" target="_blank">LinkedIn</a>
+    </div>
   </div>
 </section>
-
-<!-- PROGRAMMING -->
-<section id="skills">
-<div class="section-box">
-<h2>Programming Languages</h2>
-<div class="grid">
-
-<div class="card">
-<img src="https://upload.wikimedia.org/wikipedia/commons/1/19/C_Logo.png">
-<p>C</p>
-</div>
-
-<div class="card">
-<img src="https://upload.wikimedia.org/wikipedia/commons/1/18/ISO_C%2B%2B_Logo.svg">
-<p>C++</p>
-</div>
-
-<div class="card">
-<img src="https://upload.wikimedia.org/wikipedia/commons/2/21/Matlab_Logo.png">
-<p>MATLAB</p>
-</div>
-
-<div class="card">
-<img src="https://repository-images.githubusercontent.com/552080470/f6651a0a-91db-4953-91a9-594526c8c16f">
-<p>VHDL</p>
-</div>
-
-<div class="card">
-<i class="fab fa-html5 fa-2x"></i>
-<p>HTML</p>
-</div>
-
-<div class="card">
-<i class="fab fa-css3-alt fa-2x"></i>
-<p>CSS</p>
-</div>
-
-</div>
-</div>
-</section>
-
-<!-- SOFTWARE -->
-<section id="skills">
-<div class="section-box">
-<h2>Software Tools</h2>
-<div class="grid">
-
-<div class="card">
-<img src="https://www.ettus.com/wp-content/uploads/2018/11/GNU.png">
-<p>GNU Radio</p>
-</div>
-
-<div class="card">
-<img src="https://hackaday.com/wp-content/uploads/2021/10/kicad-logo.png?w=600&h=600">
-<p>KiCad</p>
-</div>
-
-<div class="card">
-<img src="https://images.seeklogo.com/logo-png/48/1/autodesk-fusion-360-logo-png_seeklogo-482400.png">
-<p>Fusion 360</p>
-</div>
-
-<div class="card">
-<img src="https://www.knowafest.com/files/uploads/XILINX%20VIVADO-2019082716.jpg">
-<p>Xilinx Vivado</p>
-</div>
-
-<div class="card">
-<img src="https://upload.wikimedia.org/wikipedia/commons/7/73/Arduino_IDE_logo.svg">
-<p>Arduino IDE</p>
-</div>
-
-<div class="card">
-<img src="https://images.g2crowd.com/uploads/product/image/social_landscape/social_landscape_0c7c3fc7a19fbe7d808e6a7218b041c6/code-composer-studio.jpg">
-<p>Code Composer Studio</p>
-</div>
-
-<div class="card">
-<img src="https://image.lceda.cn/oshwhub/7f6e05baa60b4aaeaf257ce068341ffd.png">
-<p>Keil uVision5</p>
-</div>
-
-
-
-<div class="card">
-<img src="https://images.g2crowd.com/uploads/product/image/social_landscape/social_landscape_c38b317ef74dac7a24d9c1e75164d9b5/cadence-pspice.jpg">
-<p>PSpice</p>
-</div>
-
-<div class="card">
-<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6nTZIX-vXlKCV2NhlDNAssv9mBdj6artXpA&s">
-<p>VS Code</p>
-</div>
-
-<div class="card">
-<i class="fab fa-github fa-2x"></i>
-<p>GitHub</p>
-</div>
-
-</div>
-</div>
-</section>
-
-<!-- HARDWARE -->
-<section id="skills">
-<div class="section-box">
-<h2>Hardware / Embedded Platforms</h2>
-<div class="grid">
-
-<div class="card">
-<img src="https://circuitpython.org/assets/images/boards/large/espressif_esp32_devkitc_v4_wroom_32e.jpg">
-<p>ESP32-WROOM-32E</p>
-</div>
-
-<div class="card">
-<img src="https://m.media-amazon.com/images/I/61QTlWRmRCL._AC_UF894,1000_QL80_.jpg">
-<p>Arduino GIGA R1 Wi-Fi</p>
-</div>
-
-<div class="card">
-<img src="https://m.media-amazon.com/images/I/61R1+kOIFWL._AC_UF894,1000_QL80_.jpg">
-<p>TM4C123GH6PM</p>
-</div>
-
-</div>
-</div>
-</section>
-
-<section id="contact">
-  <div class="section-box">
-    <h2>Contact</h2>
-Email:<a href="mailto:AntonioAnzoraJr@Outlook.com">
-  AntonioAnzoraJr@Outlook.com
-</a>
-
-<p>GitHub: 
-  <a href="https://github.com/Antwann03" target="_blank">Antwann03
-  </a>
-</p>
-
-<p>LinkedIn: 
-  <a href="https://www.linkedin.com/in/antonio-anzora-jr-877380239/" target="_blank">
-    Antonio Anzora Jr
-  </a>
-</p>
-
-</div>
-</section>
-
-<section id="resume">
-  <div class="section-box">
-    <h2>Resume</h2>
-    <p>
-      <a href="Resume (2).pdf" target="_blank">Antonio Anzora Jr Resume</a>
-    </p>
-  </div>
-</section>
-
 <footer>
-<p>© 2026 Antonio Anzora Jr</p>
+  <div class="wrap">© 2026 Antonio Anzora Jr</div>
 </footer>
 
 </body>
